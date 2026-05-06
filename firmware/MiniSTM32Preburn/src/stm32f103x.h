@@ -57,6 +57,29 @@ typedef struct {
     __IO uint32_t WRPR;
 } FLASH_TypeDef;
 
+typedef struct {
+    __IO uint32_t SR;
+    __IO uint32_t CR1;
+    __IO uint32_t CR2;
+    __IO uint32_t SMPR1;
+    __IO uint32_t SMPR2;
+    __IO uint32_t JOFR1;
+    __IO uint32_t JOFR2;
+    __IO uint32_t JOFR3;
+    __IO uint32_t JOFR4;
+    __IO uint32_t HTR;
+    __IO uint32_t LTR;
+    __IO uint32_t SQR1;
+    __IO uint32_t SQR2;
+    __IO uint32_t SQR3;
+    __IO uint32_t JSQR;
+    __IO uint32_t JDR1;
+    __IO uint32_t JDR2;
+    __IO uint32_t JDR3;
+    __IO uint32_t JDR4;
+    __IO uint32_t DR;
+} ADC_TypeDef;
+
 #define PERIPH_BASE       0x40000000UL
 #define APB1PERIPH_BASE   PERIPH_BASE
 #define APB2PERIPH_BASE   (PERIPH_BASE + 0x10000UL)
@@ -69,6 +92,7 @@ typedef struct {
 #define RCC_BASE          (AHBPERIPH_BASE + 0x1000UL)
 #define FLASH_BASE        (AHBPERIPH_BASE + 0x2000UL)
 #define USART1_BASE       (APB2PERIPH_BASE + 0x3800UL)
+#define ADC1_BASE         (APB2PERIPH_BASE + 0x2400UL)
 #define TIM2_BASE         (APB1PERIPH_BASE + 0x0000UL)
 #define TIM3_BASE         (APB1PERIPH_BASE + 0x0400UL)
 
@@ -79,6 +103,7 @@ typedef struct {
 #define GPIOC             ((GPIO_TypeDef *)GPIOC_BASE)
 #define GPIOD             ((GPIO_TypeDef *)GPIOD_BASE)
 #define USART1            ((USART_TypeDef *)USART1_BASE)
+#define ADC1              ((ADC_TypeDef *)ADC1_BASE)
 #define TIM2              ((TIM_TypeDef *)TIM2_BASE)
 #define TIM3              ((TIM_TypeDef *)TIM3_BASE)
 #define SYSTICK           ((SysTick_TypeDef *)0xE000E010UL)
@@ -102,6 +127,7 @@ typedef struct {
 #define RCC_APB2ENR_IOPBEN  (1UL << 3)
 #define RCC_APB2ENR_IOPCEN  (1UL << 4)
 #define RCC_APB2ENR_IOPDEN  (1UL << 5)
+#define RCC_APB2ENR_ADC1EN  (1UL << 9)
 #define RCC_APB2ENR_USART1EN (1UL << 14)
 
 #define RCC_APB1ENR_TIM2EN  (1UL << 0)
@@ -120,6 +146,14 @@ typedef struct {
 
 #define FLASH_ACR_LATENCY_2 (2UL << 0)
 #define FLASH_ACR_PRFTBE    (1UL << 4)
+
+#define ADC_SR_EOC        (1UL << 1)
+#define ADC_CR2_ADON      (1UL << 0)
+#define ADC_CR2_CAL       (1UL << 2)
+#define ADC_CR2_RSTCAL    (1UL << 3)
+#define ADC_CR2_EXTSEL_SWSTART (7UL << 17)
+#define ADC_CR2_EXTTRIG   (1UL << 20)
+#define ADC_CR2_SWSTART   (1UL << 22)
 
 typedef struct {
     __IO uint32_t CR1;

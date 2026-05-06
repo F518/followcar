@@ -4,10 +4,10 @@ MiniSTM32 V4 firmware workspace for reproducing the DaliangAuto vision-follow-ca
 
 ## Current Version
 
-- Version: `drive-rc-v0.2.0`
+- Version: `throttle-monitor-v0.3.0`
 - Target board: ALIENTEK / OpenEDV MiniSTM32 V4
 - Driver board observed: `QC-PHC01-A-V12.2` balance-car controller
-- Scope: low-speed bench-safe RC/UART drive output; steering is not enabled yet.
+- Scope: passive throttle-pedal monitoring only; STM32 does not control the driver yet.
 
 ## Repository Layout
 
@@ -21,9 +21,9 @@ MiniSTM32 V4 firmware workspace for reproducing the DaliangAuto vision-follow-ca
 cd firmware/MiniSTM32Preburn
 .\build.ps1
 .\flash_serial.ps1 COM3
-python .\tools\protocol_test.py --port COM3
+python .\tools\throttle_monitor.py --port COM3
 ```
 
 ## Safety Note
 
-This version can output low-voltage driver-control PWM and stop/reverse lines. Keep wheels off the ground for first tests, confirm the balance-car-driver control connector before wiring, and do not connect STM32 pins to battery, motor phase, or other high-power terminals.
+This version only reads the real pedal signal on PA1 and prints it over USART1. It does not output throttle, PWM, stop, reverse, brake, CAN, or motor-control signals. Keep wheels off the ground while adding STM32 wiring, and connect only driver GND plus the pedal signal through a 4.7k/10k resistor.

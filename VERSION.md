@@ -1,5 +1,15 @@
 # Version History
 
+## throttle-monitor-v0.3.0
+
+- Replaces the active drive test loop with a passive PA1/ADC throttle monitor.
+- Uses the measured pedal calibration: released `0.89V`, fully pressed `2.58V`.
+- Prints ASCII throttle reports over USART1 at 115200 baud.
+- Adds `tools/throttle_monitor.py`.
+- Does not initialize driver output pins or command the vehicle.
+
+Rollback branch after deployment: `rollback/throttle-monitor-v0.3.0`.
+
 ## drive-rc-v0.2.0
 
 - Adds low-speed RC/UART driver-control firmware for MiniSTM32 V4.

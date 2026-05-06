@@ -33,7 +33,8 @@ $Sources = @(
     "src/protocol.c",
     "src/actuator.c",
     "src/rc_input.c",
-    "src/driver_control.c"
+    "src/driver_control.c",
+    "src/throttle_adc.c"
 )
 
 $Objects = @()

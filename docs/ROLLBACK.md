@@ -4,6 +4,7 @@ This repository is versioned through GitHub commits plus stable rollback branche
 
 ## Known Rollback Points
 
+- `rollback/throttle-monitor-v0.3.0`: MiniSTM32 V4 passive pedal ADC monitor.
 - `rollback/drive-rc-v0.2.0`: MiniSTM32 V4 low-speed RC/UART driver-control version.
 - `rollback/preburn-v0.1.0`: first safe MiniSTM32 V4 protocol-only preburn firmware.
 
@@ -18,7 +19,7 @@ This repository is versioned through GitHub commits plus stable rollback branche
 ```bash
 git fetch origin
 git checkout main
-git reset --hard origin/rollback/drive-rc-v0.2.0
+git reset --hard origin/rollback/throttle-monitor-v0.3.0
 git push --force-with-lease origin main
 ```
 
@@ -32,5 +33,5 @@ After checking out the target version, rebuild and reflash:
 cd firmware/MiniSTM32Preburn
 .\build.ps1
 .\flash_serial.ps1 COM3
-python .\tools\protocol_test.py --port COM3
+python .\tools\throttle_monitor.py --port COM3
 ```
