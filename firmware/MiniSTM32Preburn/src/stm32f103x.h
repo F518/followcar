@@ -63,18 +63,24 @@ typedef struct {
 #define AHBPERIPH_BASE    (PERIPH_BASE + 0x20000UL)
 
 #define GPIOA_BASE        (APB2PERIPH_BASE + 0x0800UL)
+#define GPIOB_BASE        (APB2PERIPH_BASE + 0x0C00UL)
 #define GPIOC_BASE        (APB2PERIPH_BASE + 0x1000UL)
 #define GPIOD_BASE        (APB2PERIPH_BASE + 0x1400UL)
 #define RCC_BASE          (AHBPERIPH_BASE + 0x1000UL)
 #define FLASH_BASE        (AHBPERIPH_BASE + 0x2000UL)
 #define USART1_BASE       (APB2PERIPH_BASE + 0x3800UL)
+#define TIM2_BASE         (APB1PERIPH_BASE + 0x0000UL)
+#define TIM3_BASE         (APB1PERIPH_BASE + 0x0400UL)
 
 #define RCC               ((RCC_TypeDef *)RCC_BASE)
 #define FLASH             ((FLASH_TypeDef *)FLASH_BASE)
 #define GPIOA             ((GPIO_TypeDef *)GPIOA_BASE)
+#define GPIOB             ((GPIO_TypeDef *)GPIOB_BASE)
 #define GPIOC             ((GPIO_TypeDef *)GPIOC_BASE)
 #define GPIOD             ((GPIO_TypeDef *)GPIOD_BASE)
 #define USART1            ((USART_TypeDef *)USART1_BASE)
+#define TIM2              ((TIM_TypeDef *)TIM2_BASE)
+#define TIM3              ((TIM_TypeDef *)TIM3_BASE)
 #define SYSTICK           ((SysTick_TypeDef *)0xE000E010UL)
 
 #define RCC_CR_HSEON      (1UL << 16)
@@ -93,9 +99,13 @@ typedef struct {
 
 #define RCC_APB2ENR_AFIOEN  (1UL << 0)
 #define RCC_APB2ENR_IOPAEN  (1UL << 2)
+#define RCC_APB2ENR_IOPBEN  (1UL << 3)
 #define RCC_APB2ENR_IOPCEN  (1UL << 4)
 #define RCC_APB2ENR_IOPDEN  (1UL << 5)
 #define RCC_APB2ENR_USART1EN (1UL << 14)
+
+#define RCC_APB1ENR_TIM2EN  (1UL << 0)
+#define RCC_APB1ENR_TIM3EN  (1UL << 1)
 
 #define USART_SR_RXNE     (1UL << 5)
 #define USART_SR_TC       (1UL << 6)
@@ -110,5 +120,36 @@ typedef struct {
 
 #define FLASH_ACR_LATENCY_2 (2UL << 0)
 #define FLASH_ACR_PRFTBE    (1UL << 4)
+
+typedef struct {
+    __IO uint32_t CR1;
+    __IO uint32_t CR2;
+    __IO uint32_t SMCR;
+    __IO uint32_t DIER;
+    __IO uint32_t SR;
+    __IO uint32_t EGR;
+    __IO uint32_t CCMR1;
+    __IO uint32_t CCMR2;
+    __IO uint32_t CCER;
+    __IO uint32_t CNT;
+    __IO uint32_t PSC;
+    __IO uint32_t ARR;
+    __IO uint32_t RESERVED0;
+    __IO uint32_t CCR1;
+    __IO uint32_t CCR2;
+    __IO uint32_t CCR3;
+    __IO uint32_t CCR4;
+    __IO uint32_t RESERVED1;
+    __IO uint32_t DCR;
+    __IO uint32_t DMAR;
+} TIM_TypeDef;
+
+#define TIM_CR1_CEN       (1UL << 0)
+#define TIM_CR1_ARPE      (1UL << 7)
+#define TIM_EGR_UG        (1UL << 0)
+#define TIM_CCER_CC1E     (1UL << 0)
+#define TIM_CCER_CC2E     (1UL << 4)
+#define TIM_CCMR1_OC1PE   (1UL << 3)
+#define TIM_CCMR1_OC2PE   (1UL << 11)
 
 #endif

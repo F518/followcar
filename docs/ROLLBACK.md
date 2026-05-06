@@ -4,21 +4,21 @@ This repository is versioned through GitHub commits plus stable rollback branche
 
 ## Known Rollback Points
 
-- `rollback/preburn-v0.1.0`: first safe MiniSTM32 V4 preburn firmware version.
+- `rollback/drive-rc-v0.2.0`: MiniSTM32 V4 low-speed RC/UART driver-control version.
+- `rollback/preburn-v0.1.0`: first safe MiniSTM32 V4 protocol-only preburn firmware.
 
 ## Roll Back in GitHub UI
 
-1. Open the repository commit history on `main`.
-2. Find the target version or open the rollback branch listed above.
-3. Use GitHub compare/revert if you want a normal revert commit.
-4. If you need to hard-reset `main`, move `main` back to the rollback commit using an admin-safe ref update.
+1. Open the target rollback branch listed above.
+2. Use GitHub compare/revert if you want a normal revert commit.
+3. If you need to hard-reset `main`, move `main` back to the rollback commit using an admin-safe ref update.
 
 ## Roll Back with Git CLI
 
 ```bash
 git fetch origin
 git checkout main
-git reset --hard origin/rollback/preburn-v0.1.0
+git reset --hard origin/rollback/drive-rc-v0.2.0
 git push --force-with-lease origin main
 ```
 

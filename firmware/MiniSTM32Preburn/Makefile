@@ -16,7 +16,9 @@ SRCS := \
 	src/main.c \
 	src/board.c \
 	src/protocol.c \
-	src/actuator.c
+	src/actuator.c \
+	src/rc_input.c \
+	src/driver_control.c
 
 OBJS := $(patsubst src/%,$(BUILD_DIR)/%,$(SRCS:.c=.o))
 OBJS := $(OBJS:.s=.o)

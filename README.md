@@ -1,17 +1,17 @@
 # followcar
 
-MiniSTM32 V4 safety preburn firmware for reproducing the vision-follow-car UART control protocol.
+MiniSTM32 V4 firmware workspace for reproducing the DaliangAuto vision-follow-car control path.
 
 ## Current Version
 
-- Version: `preburn-v0.1.0`
+- Version: `drive-rc-v0.2.0`
 - Target board: ALIENTEK / OpenEDV MiniSTM32 V4
-- MCU: STM32F103RCT6
-- Scope: safe UART protocol validation only; no motor, brake, relay, CAN, or vehicle actuator output is enabled.
+- Driver board observed: `QC-PHC01-A-V12.2` balance-car controller
+- Scope: low-speed bench-safe RC/UART drive output; steering is not enabled yet.
 
 ## Repository Layout
 
-- `firmware/MiniSTM32Preburn/`: STM32F103RCT6 bare-metal firmware, build scripts, serial flash script, and PC protocol test.
+- `firmware/MiniSTM32Preburn/`: STM32F103RCT6 bare-metal firmware, build scripts, serial flash script, and PC test tools.
 - `docs/ROLLBACK.md`: how to roll the repository back to a known version.
 - `VERSION.md`: version history and rollback branch names.
 
@@ -26,4 +26,4 @@ python .\tools\protocol_test.py --port COM3
 
 ## Safety Note
 
-This firmware intentionally proves only the host-to-MCU protocol. Real lower-controller or driver output must be added later after the vehicle IO map is confirmed.
+This version can output low-voltage driver-control PWM and stop/reverse lines. Keep wheels off the ground for first tests, confirm the balance-car-driver control connector before wiring, and do not connect STM32 pins to battery, motor phase, or other high-power terminals.

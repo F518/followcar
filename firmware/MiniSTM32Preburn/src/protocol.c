@@ -86,6 +86,7 @@ static bool parse_complete_frame(FollowCommand *command_out)
     command_out->steer_01deg = get_i16(&s_buf[12]);
     command_out->throttle_ref = get_u16(&s_buf[14]);
     command_out->brake = s_buf[16] ? 1U : 0U;
+    command_out->gear = s_buf[17];
     return true;
 }
 

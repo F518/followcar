@@ -1,5 +1,16 @@
 # Version History
 
+## drive-rc-v0.2.0
+
+- Adds low-speed RC/UART driver-control firmware for MiniSTM32 V4.
+- Adds RC throttle input on PA1 with neutral arming and signal-loss stop.
+- Adds 1 kHz TIM3 PWM output on PA6/PA7 with a 20% default safety cap.
+- Adds PB13 reverse and PB14 stop open-drain control lines following the reference project style.
+- Adds direct UART drive command tool `tools/send_drive_command.py`.
+- Keeps power-on disarmed and requires the board key to arm before motion commands are applied.
+
+Rollback branch after deployment: `rollback/drive-rc-v0.2.0`.
+
 ## preburn-v0.1.0
 
 - Adds safe MiniSTM32 V4 preburn firmware for STM32F103RCT6.

@@ -1,12 +1,14 @@
 # MiniSTM32Preburn
 
-Safe preburn firmware for an ALIENTEK / OpenEDV MiniSTM32 V4 board with
-STM32F103RCT6.
+Firmware for an ALIENTEK / OpenEDV MiniSTM32 V4 board with STM32F103RCT6.
 
-This project intentionally does not drive motors, brakes, servos, relays, CAN,
-or any vehicle actuator. It only validates the UART protocol used by
-`DaliangAuto/vision-follow-car` so the board can act as a safe middle-controller
-prototype before real vehicle IO is mapped.
+Version `0.2.0` adds a bench-safe low-speed driver-control path for reproducing
+the `DaliangAuto/vision-follow-car` scheme without a Jetson/upper computer:
+standard RC throttle input or direct UART command goes into STM32, and STM32
+outputs low-voltage control signals for the recommended balance-car controller.
+
+This firmware still does not implement steering CAN/servo control. It only
+prepares the drive controller side so the chassis can be brought up carefully.
 
 ## Hardware Target
 
@@ -15,9 +17,34 @@ prototype before real vehicle IO is mapped.
 - Clock: external 8 MHz HSE, PLL x9, 72 MHz SYSCLK
 - UART: USART1 on PA9/PA10, 115200 8N1
 - LEDs: PA8 and PD2, active-low by default in `src/board.h`
-- Mode buttons: PC5 active-low and PA0 active-high
+- Arm/disarm buttons: PC5 active-low or PA0 active-high
 
-## Protocol
+## Low-Speed Drive IO
+
+These pins follow the reference MCU project's balance-car-driver idea:
+
+- `PA1`: RC throttle PWM input, standard 1000..2000 us pulse, 1500 us neutral
+- `PA6`: TIM3_CH1 PWM output, 1 kHz
+- `PA7`: TIM3_CH2 PWM output, 1 kHz
+- `PB13`: reverse line, open-drain, active-low
+- `PB14`: stop line, open-drain, active-low
+- `GND`: common signal ground with receiver/driver
+
+Safety defaults:
+
+- Power-on state is disarmed, PWM duty is 0, stop line is asserted.
+- Press the board key once to arm; press again to disarm.
+- If an RC receiver is connected, arming is allowed only while throttle is near
+  neutral.
+- RC signal loss stops the driver after about 120 ms.
+- UART command loss stops the driver after about 300 ms.
+- PWM duty is capped at `DRIVER_SAFE_MAX_DUTY=200`, so 20% maximum by default.
+
+The photographed driver board is marked `QC-PHC01-A-V12.2`. Do not connect STM32
+pins to phase/motor/battery terminals. Only connect to known low-voltage control
+pins after confirming the connector labels with the reference wiring or a meter.
+
+## UART Protocol
 
 The frame format follows the reference project:
 
@@ -25,11 +52,12 @@ The frame format follows the reference project:
 - SOF: `0xAA 0x55`
 - Version: `0x01`
 - CRC: CRC16-MODBUS over bytes 2..19
-- MCU -> Host:
-  - `TYPE=0x01`: training/status frame, sent at 50 Hz in training mode
-  - `TYPE=0x02`: follow-ready frame, sent at 10 Hz in follow mode
-- Host -> MCU:
-  - `TYPE=0x10`: follow command frame with `STEER`, `THR_REF`, `BRAKE`
+- MCU -> PC:
+  - `TYPE=0x01`: status frame, sent at 10 Hz
+- PC -> MCU:
+  - `TYPE=0x10`: direct drive command with `THR_REF`, `BRAKE`, and `GEAR`
+
+`GEAR=1` means reverse, `GEAR=2` means neutral/stop, and `GEAR=3` means drive.
 
 ## Build
 
@@ -37,12 +65,6 @@ On this Windows machine, run:
 
 ```powershell
 .\build.ps1
-```
-
-On a machine with GNU Make installed, you can also run:
-
-```powershell
-make
 ```
 
 Expected outputs:
@@ -53,34 +75,34 @@ Expected outputs:
 
 ## Flash Over CH340 Serial ISP
 
-1. Set `BOOT0=1`, `BOOT1=0`.
-2. Press reset so the STM32 enters the ROM bootloader.
-3. Flash. This MiniSTM32 V4 board was verified with `stm32loader -R -B`, which
-   matches its one-key CH340 download circuit:
+This MiniSTM32 V4 board was verified with `stm32loader -R -B`, which matches its
+one-key CH340 download circuit:
 
 ```powershell
 .\flash_serial.ps1 COM3
 ```
 
-4. Set `BOOT0=0`.
-5. Press reset again to run from Flash.
-
-If you want the raw command:
-
-```powershell
-stm32loader -p COM3 -b 115200 -R -B -e -w -v -g 0x08000000 .\build\MiniSTM32Preburn.bin
-```
-
 If serial ISP cannot enter the bootloader, use ST-LINK/SWD and flash the `.hex`
 or `.elf` artifact with STM32CubeProgrammer.
 
-## PC Protocol Test
+## Bench Tests
 
-After the firmware is running from Flash:
+Keep the wheels off the ground for first tests.
+
+Protocol smoke test:
 
 ```powershell
 python .\tools\protocol_test.py --port COM3
 ```
 
-The script listens for MCU frames, sends one valid `TYPE=0x10` command, and
-checks whether follow/status frames continue to parse correctly.
+Direct UART drive burst. The board must be armed with the key first:
+
+```powershell
+python .\tools\send_drive_command.py --port COM3 --throttle 80 --duration 0.5
+```
+
+Reverse burst:
+
+```powershell
+python .\tools\send_drive_command.py --port COM3 --reverse --throttle 80 --duration 0.5
+```

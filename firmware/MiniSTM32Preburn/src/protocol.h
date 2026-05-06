@@ -29,6 +29,7 @@ typedef struct {
     int16_t steer_01deg;
     uint16_t throttle_ref;
     uint8_t brake;
+    uint8_t gear;
 } FollowCommand;
 
 void protocol_build_frame(uint8_t type, const ProtoFrame *frame, uint8_t out[PROTO_FRAME_LEN]);
